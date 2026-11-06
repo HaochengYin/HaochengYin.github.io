@@ -68,6 +68,12 @@ a:hover {
   text-decoration: underline;
 }
 
+/* NVIDIA brand green; stays green on hover (underline still appears) */
+a.nvidia-link,
+a.nvidia-link:hover {
+  color: #76B900;
+}
+
 .highlight {
   color: var(--cardinal);
   font-weight: bold;
