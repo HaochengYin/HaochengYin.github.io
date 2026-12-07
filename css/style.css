@@ -68,10 +68,13 @@ a:hover {
   text-decoration: underline;
 }
 
-/* NVIDIA brand green; stays green on hover (underline still appears) */
-a.nvidia-link,
-a.nvidia-link:hover {
+/* NVIDIA brand green; darkens on hover (underline still appears) */
+a.nvidia-link {
   color: #76B900;
+}
+
+a.nvidia-link:hover {
+  color: #4F7C00;
 }
 
 .highlight {
@@ -217,6 +220,71 @@ a.nvidia-link:hover {
 }
 
 /*------------------
+ * Academic Service
+ *------------------*/
+
+.service-wrapper .service-role {
+  font-weight: 500;
+}
+
+/* Venue on the left, years right-aligned (matches the CV layout) */
+.service-wrapper .service-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 4px 0 0;
+}
+
+.service-wrapper .service-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.service-wrapper .service-list li + li {
+  margin-top: 4px;
+}
+
+.service-wrapper .service-years {
+  flex-shrink: 0;
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.93em;
+  color: #34445A;
+}
+
+/* Optional award line under the venue name */
+.service-wrapper .service-note {
+  font-size: 13px;
+  line-height: 20px;
+  color: #666;
+  padding-left: 16px;
+}
+
+/* Muted link so the award doesn't pull focus; underline on hover */
+.service-wrapper .service-note a,
+.service-wrapper .service-note a:hover {
+  color: #666;
+}
+
+/* Mobile: years drop below the venue */
+@media (max-width: 767.98px) {
+  .service-wrapper .service-list li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .service-wrapper .service-list li + li {
+    margin-top: 8px;
+  }
+
+  .service-wrapper .service-years {
+    text-align: left;
+    flex-shrink: 1;
+  }
+}
+
+/*------------------
  * Publications
  *------------------*/
 
@@ -267,14 +335,15 @@ a.nvidia-link:hover {
   font-weight: 500;
 }
 
-.pub-wrapper .link .venue a,
-.pub-wrapper .link .venue a:hover {
+.pub-wrapper .link .venue a {
   color: var(--gt-medium-navy);
   font-weight: 500;
   text-decoration: none;
 }
 
+/* Darken to GT Navy on hover, matching other links */
 .pub-wrapper .link .venue a:hover {
+  color: var(--gt-navy);
   text-decoration: underline;
 }
 
@@ -286,7 +355,7 @@ a.nvidia-link:hover {
 }
 
 .pub-wrapper .link > a:hover {
-  color: var(--gt-bright-blue);
+  color: var(--gt-navy);
   text-decoration: underline;
 }
 
